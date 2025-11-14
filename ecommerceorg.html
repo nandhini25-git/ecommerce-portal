@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Mart Online Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: #222;
+      padding: 12px;
+      color: white;
+      display: flex;
+      justify-content: space-around;
+      font-size: 18px;
+    }
+    nav span {
+      cursor: pointer;
+    }
+    nav span:hover {
+      color: #ffce54;
+    }
+
+    /* PAGES */
+    .page {
+      display: none;
+      padding: 25px;
+    }
+    .active {
+      display: block;
+    }
+
+    /* PRODUCT GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #222;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* FORMS */
+    input, textarea {
+      width: 300px;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      padding: 10px 18px;
+      background: #0077ff;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span onclick="showPage('homePage')">Home</span>
+  <span onclick="showPage('productsPage')">Products</span>
+  <span onclick="showPage('registerPage')">Register</span>
+  <span onclick="showPage('loginPage')">Login</span>
+  <span onclick="showPage('ordersPage')">Orders</span>
+  <span onclick="showPage('wishPage')">Wishlist</span>
+  <span onclick="showPage('reviewPage')">Reviews</span>
+  <span onclick="showPage('carePage')">Customer Care</span>
+  <span onclick="showPage('reportPage')">Report</span>
+</nav>
+
+<!-- HOME -->
+<div id="homePage" class="page active">
+  <h1>Welcome to E-Mart</h1>
+  <p>Your friendly online shopping destination.</p>
+</div>
+
+<!-- PRODUCTS -->
+<div id="productsPage" class="page">
+  <h2>Product Items</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Headphones</h3>
+      <p>₹899</p>
+      <button onclick="addWishlist('Headphones')">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Keyboard</h3>
+      <p>₹499</p>
+      <button onclick="addWishlist('Keyboard')">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Water Bottle</h3>
+      <p>₹299</p>
+      <button onclick="addWishlist('Water Bottle')">Add to Wishlist</button>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="registerPage" class="page">
+  <h2>User Registration</h2>
+  <input id="regName" placeholder="Enter Name"><br>
+  <input id="regEmail" placeholder="Enter Email"><br>
+  <input id="regPass" type="password" placeholder="Enter Password"><br>
+  <button onclick="registerUser()">Register</button>
+  <p id="regMsg"></p>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="page">
+  <h2>Login</h2>
+  <input id="loginEmail" placeholder="Email"><br>
+  <input id="loginPass" type="password" placeholder="Password"><br>
+  <button onclick="loginUser()">Login</button>
+  <p id="loginMsg"></p>
+</div>
+
+<!-- ORDERS -->
+<div id="ordersPage" class="page">
+  <h2>Your Orders</h2>
+  <ul>
+    <li>Order #5521 – Delivered</li>
+    <li>Order #5522 – Processing</li>
+  </ul>
+</div>
+
+<!-- WISHLIST -->
+<div id="wishPage" class="page">
+  <h2>Wishlist</h2>
+  <ul id="wishList"></ul>
+</div>
+
+<!-- REVIEWS -->
+<div id="reviewPage" class="page">
+  <h2>Comments & Reviews</h2>
+  <textarea placeholder="Write your review..."></textarea><br>
+  <button>Submit Review</button>
+</div>
+
+<!-- CUSTOMER CARE -->
+<div id="carePage" class="page">
+  <h2>Customer Care</h2>
+  <p>Email: help@emart.com</p>
+  <p>Phone: +91 99887 77665</p>
+</div>
+
+<!-- REPORT -->
+<div id="reportPage" class="page">
+  <h2>Report an Issue</h2>
+  <textarea placeholder="Describe the issue..."></textarea><br>
+  <button>Submit Report</button>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function registerUser() {
+    let name = document.getElementById('regName').value;
+    let email = document.getElementById('regEmail').value;
+    let pass = document.getElementById('regPass').value;
+
+    if (!name || !email || !pass) {
+      document.getElementById('regMsg').innerText = "All fields are required!";
+      document.getElementById('regMsg').style.color = "red";
+      return;
+    }
+    if (!email.includes("@")) {
+      document.getElementById('regMsg').innerText = "Invalid email format!";
+      document.getElementById('regMsg').style.color = "red";
+      return;
+    }
+    if (pass.length < 5) {
+      document.getElementById('regMsg').innerText = "Password must be 5+ characters!";
+      return;
+    }
+
+    document.getElementById('regMsg').innerText = "Registration successful!";
+    document.getElementById('regMsg').style.color = "green";
+  }
+
+  function loginUser() {
+    let email = document.getElementById('loginEmail').value;
+    let pass = document.getElementById('loginPass').value;
+
+    if (!email || !pass) {
+      document.getElementById('loginMsg').innerText = "Enter email and password!";
+      return;
+    }
+
+    document.getElementById('loginMsg').innerText = "Login successful!";
+    document.getElementById('loginMsg').style.color = "green";
+  }
+
+  function addWishlist(item) {
+    let ul = document.getElementById('wishList');
+    let li = document.createElement('li');
+    li.innerText = item;
+    ul.appendChild(li);
+  }
+</script>
+
+</body>
+</html>
